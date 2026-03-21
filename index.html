@@ -31,9 +31,33 @@
     <meta property="twitter:image" content="https://www.rajroopfeed.com/images/GRAINS.webp">
 
     <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="css/style.css">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- JSON-LD SEO Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Rajroop Livestock Feed",
+      "url": "https://www.rajroopfeed.com/",
+      "logo": "https://www.rajroopfeed.com/images/logo.svg",
+      "description": "At Rajroop Livestock Feed, we provide 100% Aflatoxin-Free, scientifically tested cattle feed.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-555-123-4567",
+        "contactType": "customer service"
+      }
+    }
+    </script>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
 </head>
 
 <body>
@@ -46,9 +70,9 @@
     <header>
         <div class="container header-container">
             <div class="logo">
-                <!-- Replace with your actual logo -->
-                <img src="images/logo.svg">
-                <!---- <h1>Rajroop <span>Feed</span></h1> -->
+                <a href="#home" title="Rajroop Livestock Feed">
+                    <img src="images/logo.svg" alt="Rajroop Livestock Feed Logo">
+                </a>
             </div>
             <div class="mobile-menu">☰</div>
             <nav>
@@ -63,7 +87,8 @@
             </nav>
         </div>
     </header>
-    <!-- UPDATED HERO SECTION - Replace your existing hero section with this -->
+    <!-- Main Content Area -->
+    <main>
     <section id="home" class="hero">
         <!-- Animated Background Overlay -->
         <div class="hero-overlay"></div>
@@ -136,17 +161,19 @@
         </div>
     </section>
 
-    <section id="about" class="about">
+    <section id="about" class="about" data-aos="fade-up">
         <div class="container">
             <div class="section-title">
                 <h2>About Rajroop</h2>
                 <p>A Legacy of Trust. A Future of Nutrition.</p>
             </div>
             <div class="about-content">
-                <div class="about-image">
-                    <img src="/images/GRAINS.webp" alt="About Rajroop Feed">
+                <div class="about-image" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1580685623053-fc1692577fea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="About Rajroop Feed"
+                        onerror="this.src='https://via.placeholder.com/1200x800?text=Image+not+found'; this.style.filter='grayscale(80%)';">
                 </div>
-                <div class="about-text">
+                <div class="about-text" data-aos="fade-left">
                     <h3>Your Trusted Partner in Livestock Nutrition</h3>
                     <p>Rajroop Livestock Feed is a professional animal nutrition brand that is committed to empowering
                         India's dairy farmers. Through our dedication to quality, safety, and research, we provide
@@ -182,12 +209,17 @@
         </div>
     </section>
     <!-- Our Story Section -->
-    <section class="story">
+    <section class="story" data-aos="fade-right">
         <div class="container">
             <div class="story-content">
                 <h3 class="story-title">Our Story</h3>
                 <p>The journey of Rajroop Livestock Feed began with a simple mission — to provide farmers with safe,
                     nutritious, and affordable cattle feed.</p>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1502441026509-1c6168f1f2f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Farm storytelling"
+                        onerror="this.src='https://via.placeholder.com/1200x750?text=Image+not+found'; this.style.filter='grayscale(70%)';">
+                </div>
                 <p>Rajroop Livestock Feed began in 2001, when our founder Mr. Narender Singh started developing balanced
                     cattle-feed formulations and supplying them directly to dairy farmers. Built on quality,
                     consistency, and trust, this grassroots effort quickly evolved into a reliable presence in livestock
@@ -253,7 +285,7 @@
         </div>
     </section>
 
-    <section id="products" class="products">
+    <section id="products" class="products" data-aos="fade-left">
         <div class="container">
             <div class="section-title">
                 <h2>Our Products</h2>
@@ -269,7 +301,7 @@
                 <div class="products-scroll-container">
                     <div class="products-scroll">
                         <!-- Product 1 -->
-                        <div class="product-card">
+                        <div class="product-card" data-aos="fade-up" data-aos-delay="0">
                             <div class="product-image">
                                 <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
                                     alt="Rajroop Calf Starter Feed">
@@ -295,7 +327,7 @@
                         </div>
 
                         <!-- Product 2 -->
-                        <div class="product-card">
+                        <div class="product-card" data-aos="fade-up" data-aos-delay="100">
                             <div class="product-image">
                                 <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
                                     alt="Rajroop Heifer Feed">
@@ -321,7 +353,7 @@
                         </div>
 
                         <!-- Product 3 -->
-                        <div class="product-card">
+                        <div class="product-card" data-aos="fade-up" data-aos-delay="200">
                             <div class="product-image">
                                 <img src="https://images.unsplash.com/photo-1554692915-88a90c6cbfa3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
                                     alt="Rajroop Transition Feed">
@@ -348,7 +380,7 @@
                         </div>
 
                         <!-- Product 4 -->
-                        <div class="product-card">
+                        <div class="product-card" data-aos="fade-up" data-aos-delay="300">
                             <div class="product-info">
                                 <h3>Rajroop Milk Plus Feed (Lactating Stage)</h3>
                                 <p class="product-tagline"><strong>More Milk, More Profit</strong></p>
@@ -370,7 +402,7 @@
                         </div>
 
                         <!-- Product 5 -->
-                        <div class="product-card">
+                        <div class="product-card" data-aos="fade-up" data-aos-delay="400">
                             <div class="product-info">
                                 <h3>Rajroop Dry Care Feed (Dry Period)</h3>
                                 <p class="product-tagline"><strong>Hidden Stage, Bigger Impact</strong></p>
@@ -392,7 +424,7 @@
                         </div>
 
                         <!-- Product 6 -->
-                        <div class="product-card">
+                        <div class="product-card" data-aos="fade-up" data-aos-delay="500">
                             <div class="product-info">
                                 <h3>Rajroop Anand Feed (Flagship All-Purpose Feed)</h3>
                                 <p class="product-tagline"><strong>One Feed for All, One Name Farmers Trust</strong></p>
@@ -430,7 +462,7 @@
     </section>
 
     <!-- Quality Comparison Section -->
-    <section class="quality-comparison">
+    <section class="quality-comparison" data-aos="zoom-in">
         <div class="container">
             <div class="section-title">
                 <h2>Quality Comparison: Rajroop vs BIS Standards</h2>
@@ -499,9 +531,7 @@
         </div>
     </section>
 
-
-    \
-    <section id="career" class="career">
+    <section id="career" class="career" data-aos="slide-up">
         <div class="container">
             <div class="section-title">
                 <h2>Career Opportunities</h2>
@@ -573,7 +603,7 @@
         </div>
     </section>
 
-    <section id="distributors" class="distributors">
+    <section id="distributors" class="distributors" data-aos="flip-up">
         <div class="container">
             <div class="section-title">
                 <h2>Distributorship / Dealership</h2>
@@ -628,7 +658,7 @@
     </section>
 
     <!-- Blog Section -->
-    <section id="blog" class="blog">
+    <section id="blog" class="blog" data-aos="fade-in">
         <div class="container">
             <div class="section-title">
                 <h2>Latest News & Articles</h2>
@@ -685,14 +715,14 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="contact" class="contact" data-aos="slide-right">
         <div class="container">
             <div class="section-title">
                 <h2>Contact Us</h2>
                 <p>Get in touch with us for inquiries, orders, or any assistance you need</p>
             </div>
             <div class="contact-content">
-                <div class="contact-info">
+                <div class="contact-info" data-aos="fade-right">
                     <h3>Get In Touch</h3>
                     <div class="contact-details">
                         <div class="contact-item">
@@ -735,7 +765,7 @@
                                 class="fab fa-instagram"></i></a>
                     </div>
                 </div>
-                <div class="contact-form">
+                <div class="contact-form" data-aos="fade-left">
 
                     <form action="https://api.web3forms.com/submit" method="POST">
                         <!-- Replace with your real access key (already provided) -->
@@ -770,7 +800,9 @@
                     </form>
                 </div>
             </div>
+        </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
@@ -835,6 +867,8 @@
         </div>
     </footer>
     <script src="js/main.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 </body>
 
 </html>

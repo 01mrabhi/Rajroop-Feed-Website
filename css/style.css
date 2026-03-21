@@ -3,15 +3,20 @@
     --primary: #2a6b3f;
     --secondary: #f8a01c;
     --light: #f9f9f9;
-    --dark: #333;
-    --gray: #777;
+    --dark: #2c313a;
+    --gray: #6b7280;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
@@ -103,16 +108,18 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 0;
+    padding: 5px 0;
+    min-height: 90px;
 }
 
 .logo {
     display: flex;
     align-items: center;
+    height: 80px;
 }
 
 .logo img {
-    height: 60px;
+    height: 75px;
     margin-right: 10px;
 }
 
@@ -604,6 +611,18 @@ nav ul li a:hover::after {
     }
 }
 
+/* Scroll Reveal Helpers */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Responsive Design */
 @media (max-width: 992px) {
     .hero-content h1 {
@@ -718,6 +737,20 @@ nav ul li a:hover::after {
 }
 
 .about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.story-image {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.story-image img {
     width: 100%;
     height: auto;
     display: block;
@@ -910,10 +943,20 @@ nav ul li a:hover::after {
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: 12px 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
     font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fafafa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(42, 107, 63, 0.1);
+    background-color: #fff;
 }
 
 .form-group textarea {
@@ -1045,6 +1088,10 @@ footer {
         display: block;
     }
 
+    .header-container {
+        position: relative;
+    }
+
     nav {
         position: absolute;
         top: 100%;
@@ -1052,11 +1099,13 @@ footer {
         width: 100%;
         background: white;
         box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-        display: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
     }
 
     nav.active {
-        display: block;
+        max-height: 500px;
     }
 
     nav ul {
@@ -1066,6 +1115,7 @@ footer {
 
     nav ul li {
         margin: 10px 0;
+        text-align: center;
     }
 
     .hero-content h2 {
@@ -1169,11 +1219,12 @@ footer {
 .logo {
     display: flex;
     align-items: center;
+    height: 80px;
+    justify-content: center;
 }
 
 .logo img {
-    height: 55px;
-    /* Reduced for a sleeker navbar */
+    max-height: 75px;
     width: auto;
     transition: transform 0.3s ease;
 }
@@ -1186,19 +1237,18 @@ footer {
 /* Adjust header container padding for better balance */
 .header-container {
     padding: 5px 0;
-    /* Reduced vertical padding */
 }
 
 /* Responsive logo sizing */
 @media (max-width: 992px) {
     .logo img {
-        height: 50px;
+        max-height: 65px;
     }
 }
 
 @media (max-width: 768px) {
     .logo img {
-        height: 45px;
+        max-height: 60px;
     }
 
     .header-container {
@@ -1208,7 +1258,7 @@ footer {
 
 @media (max-width: 480px) {
     .logo img {
-        height: 40px;
+        max-height: 50px;
     }
 }
 

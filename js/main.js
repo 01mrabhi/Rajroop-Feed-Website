@@ -122,6 +122,29 @@ function isValidEmail(email) {
     }
 
     // ==========================
+    // 4️⃣ Scroll Reveal Animations (trigger on intersect)
+    // ==========================
+    const revealItems = document.querySelectorAll(
+        '.about-content, .story-content, .value-card, .product-card, .blog-card, .contact-content, .quality-comparison, .career-content, .table-container'
+    );
+
+    revealItems.forEach(el => el.classList.add('scroll-reveal'));
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -80px 0px'
+    });
+
+    revealItems.forEach(el => revealObserver.observe(el));
+
+    // ==========================
     // 5️⃣ Products Carousel Functionality
     // ==========================
     const productsScroll = document.querySelector(".products-scroll");
@@ -241,4 +264,14 @@ function isValidEmail(email) {
         checkScrollPosition();
         updateIndicators();
     }
+
+    // ==========================
+    // 6️⃣ AOS (Animate On Scroll) Initialization
+    // ==========================
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true,
+        offset: 100
+    });
 });
